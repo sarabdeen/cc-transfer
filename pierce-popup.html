@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS Transfer Pathway</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    h2 {
+      color: #0056b3;
+    }
+    .term {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .course {
+      padding: 10px;
+      border-left: 5px solid;
+      margin-bottom: 10px;
+      background: #f9f9f9;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .cs { border-color: #007bff; }
+    .math { border-color: #28a745; }
+    .ge { border-color: #6f42c1; }
+    .details {
+      font-size: 0.9em;
+      color: #666;
+    }
+    .tracker, .legend {
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+    .tracker {
+      background: #e0f7e9;
+      border-left: 5px solid #28a745;
+    }
+    .legend span {
+      display: inline-block;
+      padding: 5px 10px;
+      margin-right: 10px;
+      border-radius: 5px;
+      color: #fff;
+      font-weight: bold;
+    }
+    .cs-color { background-color: #007bff; }
+    .math-color { background-color: #28a745; }
+    .ge-color { background-color: #6f42c1; }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      padding-top: 100px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+    .modal-content {
+      background-color: #fff;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 80%;
+      max-width: 500px;
+      border-radius: 10px;
+    }
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close:hover,
+    .close:focus {
+      color: #000;
+    }
+  </style>
+  <script>
+    function toggleTerms() {
+      const isChecked = document.getElementById('termToggle').checked;
+      document.getElementById('optionalTerms').style.display = isChecked ? 'block' : 'none';
+    }
+
+    function showModal(course) {
+      const data = {
+        "CS 101": "Course Type: CS Major\nIntro to Computer Science\nOffered: Fall, Spring\nUCSD Equivalent: CSE 8A or CSE 11\nPrerequisites: None",
+        "MATH 261": "Course Type: Math/Science\nCalculus I\nOffered: Fall, Spring\nUCSD Equivalent: MATH 20A",
+        "ENGL 101": "Course Type: GE\nEnglish Composition\nUC Requirement: IGETC Area 1A\nOffered: Every Term",
+        "CS 102": "Course Type: CS Major\nIntermediate Programming\nPrerequisite: CS 101\nUCSD Equivalent: CSE 8B",
+        "CS 116": "Course Type: CS Major\nData Structures\nOffered: Spring\nUCSD Equivalent: CSE 12\nPrerequisite: CS 102",
+        "COMM 101": "Course Type: GE\nOral Communication\nUC Requirement: IGETC Area 1C",
+        "MATH 262": "Course Type: Math/Science\nCalculus II\nOffered: Summer, Fall\nUCSD Equivalent: MATH 20B",
+        "MATH 263": "Course Type: Math/Science\nMultivariable Calculus\nUCSD Equivalent: MATH 20C",
+        "CS 114": "Course Type: CS Major\nComputer Organization\nUCSD Equivalent: CSE 30\nPrerequisite: CS 116",
+        "CS 131": "Course Type: CS Major\nDiscrete Math\nUCSD Equivalent: CSE 20\nOffered: Spring",
+        "PHIL 110": "Course Type: GE\nEthics\nGE Credit: IGETC Area 3 or 4"
+      };
+      document.getElementById("modal-text").innerText = data[course] || "Information not available.";
+      document.getElementById("courseModal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("courseModal").style.display = "none";
+    }
+  </script>
+</head>
+<body>
+  <h2>CS Transfer Pathway Overview</h2>
+  <p><strong>Path:</strong> Los Angeles Pierce College → UC San Diego</p>
+  <p><strong>Start Year:</strong> 2023 - 2024</p>
+
+  <label><input type="checkbox" id="termToggle" onclick="toggleTerms()"> Include Summer/Winter Terms</label>
+
+  <div class="term">
+    <h3>Fall 2023</h3>
+    <div class="course cs" onclick="showModal('CS 101')">
+      <strong>CS 101</strong> – Intro to Computer Science
+    </div>
+    <div class="course math" onclick="showModal('MATH 261')">
+      <strong>MATH 261</strong> – Calculus I
+    </div>
+    <div class="course ge" onclick="showModal('ENGL 101')">
+      <strong>ENGL 101</strong> – English Composition
+    </div>
+  </div>
+
+  <div id="optionalTerms" style="display:none">
+    <div class="term">
+      <h3>Winter 2024</h3>
+      <div class="course cs" onclick="showModal('CS 102')">
+        <strong>CS 102</strong> – Intermediate Programming
+      </div>
+    </div>
+
+    <div class="term">
+      <h3>Summer 2024</h3>
+      <div class="course math" onclick="showModal('MATH 262')">
+        <strong>MATH 262</strong> – Calculus II
+      </div>
+    </div>
+  </div>
+
+  <div class="term">
+    <h3>Spring 2024</h3>
+    <div class="course cs" onclick="showModal('CS 116')">
+      <strong>CS 116</strong> – Data Structures
+    </div>
+    <div class="course ge" onclick="showModal('COMM 101')">
+      <strong>COMM 101</strong> – Oral Communication
+    </div>
+  </div>
+
+  <div class="term">
+    <h3>Fall 2024</h3>
+    <div class="course cs" onclick="showModal('CS 114')">
+      <strong>CS 114</strong> – Computer Organization
+    </div>
+    <div class="course math" onclick="showModal('MATH 263')">
+      <strong>MATH 263</strong> – Multivariable Calculus
+    </div>
+  </div>
+
+  <div class="term">
+    <h3>Spring 2025</h3>
+    <div class="course cs" onclick="showModal('CS 131')">
+      <strong>CS 131</strong> – Discrete Math
+    </div>
+    <div class="course ge" onclick="showModal('PHIL 110')">
+      <strong>PHIL 110</strong> – Ethics
+    </div>
+  </div>
+
+  <div class="tracker">
+    ✅ <strong>68% of UCSD CS Transfer Requirements Met</strong><br>
+    🎯 <strong>Estimated Transfer Term: Fall 2025</strong>
+  </div>
+
+  <div class="legend">
+    <h3>Legend</h3>
+    <span class="cs-color">CS Major</span>
+    <span class="math-color">Math/Science</span>
+    <span class="ge-color">GE</span>
+  </div>
+
+  <div id="courseModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <pre id="modal-text"></pre>
+    </div>
+  </div>
+</body>
+</html>

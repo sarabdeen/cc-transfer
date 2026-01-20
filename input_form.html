@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS Transfer Pathway Input</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    h2 {
+      color: #0056b3;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 600px;
+    }
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .submit-btn {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .submit-btn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h2>CS Transfer Pathway - Input Form</h2>
+  <form action="pierce-popup.html" method="get">
+    <label for="year">1. Select your academic school year</label>
+    <select id="year" name="year">
+      <option>2023 - 2024</option>
+      <option>2024 - 2025</option>
+      <option>2025 - 2026</option>
+      <option>2026 - 2027</option>
+    </select>
+
+    <label for="cc">2. Select your community college</label>
+    <select id="cc" name="cc">
+  <option>Los Angeles Pierce College</option>
+  <option>Santa Monica College</option>
+  <option>Diablo Valley College</option>
+  <option>De Anza College</option>
+  <option>Foothill College</option>
+  <option>Mission College</option>
+  <option>Palomar College</option>
+  <option>Cabrillo College</option>
+  <option>Chabot College</option>
+  <option>City College of San Francisco</option>
+  <option>Folsom Lake College</option>
+  <option>Las Positas College</option>
+  <option>MiraCosta College</option>
+  <option>Mt. San Jacinto College</option>
+  <option>Orange Coast College</option>
+  <option>Santa Monica College</option>
+</select>
+
+    <label for="uc">3. Select your target UC campus</label>
+    <select id="uc" name="uc">
+      <option>UC San Diego</option>
+      <option>UC Berkeley</option>
+      <option>UC Davis</option>
+      <option>UC Irvine</option>
+      <option>UCLA</option>
+      <option>UC Santa Barbara</option>
+    </select>
+
+    <label><input type="checkbox" name="intersession"> Include Winter and Summer terms in your plan</label>
+
+    <br><br>
+    <button type="submit" class="submit-btn">Generate Pathway</button>
+  </form>
+</body>
+</html>

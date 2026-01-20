@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS Transfer Pathway</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    h2 {
+      color: #0056b3;
+    }
+    .term {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .course {
+      padding: 10px;
+      border-left: 5px solid;
+      margin-bottom: 10px;
+      background: #f9f9f9;
+      border-radius: 5px;
+    }
+    .cs { border-color: #007bff; }
+    .math { border-color: #28a745; }
+    .ge { border-color: #6f42c1; }
+    .details {
+      font-size: 0.9em;
+      color: #666;
+    }
+    .tracker, .legend {
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+    .tracker {
+      background: #e0f7e9;
+      border-left: 5px solid #28a745;
+    }
+    .legend span {
+      display: inline-block;
+      padding: 5px 10px;
+      margin-right: 10px;
+      border-radius: 5px;
+      color: #fff;
+      font-weight: bold;
+    }
+    .cs-color { background-color: #007bff; }
+    .math-color { background-color: #28a745; }
+    .ge-color { background-color: #6f42c1; }
+  </style>
+  <script>
+    function toggleTerms() {
+      const isChecked = document.getElementById('termToggle').checked;
+      document.getElementById('optionalTerms').style.display = isChecked ? 'block' : 'none';
+    }
+  </script>
+</head>
+<body>
+  <h2>CS Transfer Pathway Overview</h2>
+  <p><strong>Path:</strong> Los Angeles Pierce College → UC San Diego</p>
+  <p><strong>Start Year:</strong> 2023 - 2024</p>
+
+  <label><input type="checkbox" id="termToggle" onclick="toggleTerms()"> Include Summer/Winter Terms</label>
+
+  <div class="term">
+    <h3>Fall 2023</h3>
+    <div class="course cs">
+      <strong>CS 101</strong> – Intro to Computer Science
+      <div class="details">Prereq: None</div>
+    </div>
+    <div class="course math">
+      <strong>MATH 261</strong> – Calculus I
+      <div class="details">UCSD Equivalent: MATH 20A</div>
+    </div>
+    <div class="course ge">
+      <strong>ENGL 101</strong> – English Composition
+      <div class="details">IGETC Area 1A</div>
+    </div>
+  </div>
+
+  <div id="optionalTerms" style="display:none">
+    <div class="term">
+      <h3>Winter 2024</h3>
+      <div class="course cs">
+        <strong>CS 102</strong> – Intermediate Programming
+        <div class="details">Prereq: CS 101</div>
+      </div>
+    </div>
+
+    <div class="term">
+      <h3>Summer 2024</h3>
+      <div class="course math">
+        <strong>MATH 262</strong> – Calculus II
+        <div class="details">UCSD Equivalent: MATH 20B</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="term">
+    <h3>Spring 2024</h3>
+    <div class="course cs">
+      <strong>CS 116</strong> – Data Structures
+      <div class="details">Prereq: CS 102</div>
+    </div>
+    <div class="course ge">
+      <strong>COMM 101</strong> – Oral Communication
+      <div class="details">IGETC Area 1C</div>
+    </div>
+  </div>
+
+  <div class="term">
+    <h3>Fall 2024</h3>
+    <div class="course cs">
+      <strong>CS 114</strong> – Computer Organization
+      <div class="details">Prereq: CS 116</div>
+    </div>
+    <div class="course math">
+      <strong>MATH 263</strong> – Multivariable Calculus
+      <div class="details">UCSD Equivalent: MATH 20C</div>
+    </div>
+  </div>
+
+  <div class="term">
+    <h3>Spring 2025</h3>
+    <div class="course cs">
+      <strong>CS 131</strong> – Discrete Math
+      <div class="details">Prereq: MATH 263</div>
+    </div>
+    <div class="course ge">
+      <strong>PHIL 110</strong> – Ethics
+      <div class="details">IGETC Area 3/4</div>
+    </div>
+  </div>
+
+  <div class="tracker">
+    ✅ <strong>68% of UCSD CS Transfer Requirements Met</strong><br>
+    🎯 <strong>Estimated Transfer Term: Fall 2025</strong>
+  </div>
+
+  <div class="legend">
+    <h3>Legend</h3>
+    <span class="cs-color">CS Major</span>
+    <span class="math-color">Math/Science</span>
+    <span class="ge-color">GE</span>
+  </div>
+</body>
+</html>
